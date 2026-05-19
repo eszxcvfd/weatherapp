@@ -139,6 +139,9 @@ export default function AppShell() {
     setSearchQuery("")
     setSearchResults([])
     setSearchKey((k) => k + 1)
+    setAqiData(null)
+    setAqiError(false)
+    fetchedAqiRef.current = false
     fetchWeather(location)
   }
 
