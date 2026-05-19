@@ -1,143 +1,85 @@
-# harness-experimental
+# Weather Dashboard
 
-Harness v0 for agent-driven software development.
+A browser-based weather dashboard with city search, current conditions,
+7-day forecast, hourly breakdown, and air quality index.
 
-This is not an app template. It is a repository-level operating harness for
-turning human intent or a product spec into agent-ready work: product
-contracts, story packets, validation expectations, architecture decisions, and
-eventually implementation.
+Built with Next.js (App Router), React, TypeScript, and plain CSS styles using
+OKLCH colors. All data comes from Open-Meteo free APIs and OpenStreetMap
+Nominatim.
 
-The app is what users touch. The harness is what agents touch.
+## Stack
 
-## Why This Exists
+- **Framework**: Next.js 14 (App Router)
+- **UI**: React 18 + TypeScript
+- **Styling**: Inline styles with OKLCH
+- **Data**: Open-Meteo (forecast, geocoding, air quality), Nominatim (reverse geocode)
+- **i18n**: Vietnamese / English, persisted to localStorage
+- **Test**: Vitest + React Testing Library
 
-Coding agents are becoming useful enough to participate in real software work,
-but the model alone is not the whole system. A repository also needs clear
-instructions, shared product truth, validation loops, internal tools, and
-decision records so an agent can understand what matters before it changes
-code.
-
-Harness Engineering is the practice of designing that operating environment.
-The goal is not simply to make AI write code faster. The goal is to make
-AI-assisted software development more reliable, inspectable, and easier for
-humans to steer.
-
-OpenAI describes this shift as an agent-first world where humans steer and
-agents execute:
-
-https://openai.com/index/harness-engineering/
-
-## Current State
-
-This repository is in Harness v0.
-
-There is no application implementation and no baked-in product specification
-yet. The current work is the reusable project harness: the file structure,
-agent operating model, feature intake process, story templates, and validation
-expectations that help humans and agents turn a future user-provided spec into
-implementation work.
-
-## What Counts As A Harness
-
-A repository starts to have a harness when it helps an agent answer practical
-engineering questions without relying only on chat history:
-
-- What should I read first?
-- What type of work is this?
-- Which product contract does it affect?
-- How risky is the change?
-- What proof will show the work is done?
-- What decision or lesson should future agents inherit?
-
-In this repo, those answers live in `AGENTS.md`, `docs/HARNESS.md`,
-`docs/FEATURE_INTAKE.md`, `docs/ARCHITECTURE.md`, `docs/TEST_MATRIX.md`,
-`docs/stories/`, `docs/decisions/`, and `docs/templates/`.
-
-## Try The Flow
-
-The fastest way to understand the harness is to inspect a tiny example:
-
-- `docs/demo/README.md`: shows how a simple product idea becomes product docs,
-  stories, validation expectations, and decisions before implementation starts.
-
-## Product Sources
-
-No product contract is currently defined.
-
-When a user provides a project specification, add or reference it as the input
-spec for the first buildout, then derive smaller living artifacts from it:
-
-- `docs/product/`: current product contract files, created from the spec.
-- `docs/stories/`: story packets and backlog created from selected work.
-- `docs/TEST_MATRIX.md`: behavior-to-proof control panel.
-- `docs/decisions/`: durable decisions and tradeoffs.
-
-Do not keep a project-specific spec or product breakdown in this harness until
-a real project supplies one.
-
-## Harness Sources
-
-- `AGENTS.md`: agent entrypoint and operating rules.
-- `docs/HARNESS.md`: human-agent collaboration model.
-- `docs/FEATURE_INTAKE.md`: tiny, normal, and high-risk work classification.
-- `docs/ARCHITECTURE.md`: generic architecture discovery and boundary rules.
-- `docs/HARNESS_BACKLOG.md`: proposed harness improvements.
-- `docs/templates/`: reusable spec-intake, story, decision, and validation
-  templates.
-
-## Repository Structure
-
-```text
-project/
-  AGENTS.md
-  README.md
-  docs/
-    HARNESS.md
-    FEATURE_INTAKE.md
-    ARCHITECTURE.md
-    TEST_MATRIX.md
-    HARNESS_BACKLOG.md
-    product/
-    stories/
-    decisions/
-    demo/
-    templates/
-  scripts/
-    README.md
-```
-
-## Working Rule
-
-Implementation prompts do not go straight to code. They first pass through
-feature intake, become story-sized work when needed, and then carry both
-product validation and harness maintenance expectations.
-
-## Install Harness Into A Project
-
-From a target project directory, run:
+## Quick Start
 
 ```bash
-curl -fsSL "https://raw.githubusercontent.com/hoangnb24/harness-experimental/main/scripts/install-harness.sh?$(date +%s)" | bash -s -- --yes
+npm install
+npm run dev        # http://localhost:3000
+npm run typecheck  # tsc --noEmit
+npm test           # vitest
 ```
 
-If the target already has `AGENTS.md`, `docs/`, or `scripts/`, choose one:
+On first load the browser prompts for geolocation. Grant permission to get
+weather for your current city, or search any location in the search bar.
 
-```bash
-# Keep existing files and add only missing Harness files
-curl -fsSL "https://raw.githubusercontent.com/hoangnb24/harness-experimental/main/scripts/install-harness.sh?$(date +%s)" | bash -s -- --merge --yes
+## Features
 
-# Back up and replace AGENTS.md, docs/, and scripts/
-curl -fsSL "https://raw.githubusercontent.com/hoangnb24/harness-experimental/main/scripts/install-harness.sh?$(date +%s)" | bash -s -- --override --yes
+| Epic | Stories | Status |
+|------|---------|--------|
+| E01 - Scaffold | US-001, US-002, US-003 | Done |
+| E02 - Location & Layout | US-004, US-005 | Done |
+| E03 - Weather Display | US-006 through US-009 | Done |
+| E04 - Air Quality | US-010 through US-012 | Done |
+| E05 - UI Redesign | US-013 through US-018 | Planned |
+
+- Current weather (temperature, humidity, wind, pressure, cloud cover)
+- Hourly forecast (48h)
+- Daily forecast (7 days)
+- Air Quality Index (US AQI, PM2.5, PM10, NO₂, O₃)
+- City search with debounced input
+- Geolocation-based city resolution with Nominatim reverse geocoding
+- Vietnamese / English language toggle
+- Stale-data fallback from localStorage cache
+
+## Architecture
+
+```
+src/
+  app/           Next.js App Router pages and API routes
+  components/    React components (dashboard, search, location, AQI, i18n)
+  lib/           Business logic (Open-Meteo client, location resolution, storage, i18n)
+  types/         Shared TypeScript types
 ```
 
-Or install into a specific path:
+### Routes
 
-```bash
-curl -fsSL "https://raw.githubusercontent.com/hoangnb24/harness-experimental/main/scripts/install-harness.sh?$(date +%s)" | bash -s -- --directory /path/to/project --yes
-```
+| Route | Description |
+|-------|-------------|
+| `GET /api/weather?lat=&lon=&timezone=` | Weather forecast |
+| `GET /api/search?q=` | City geocoding |
+| `GET /api/air-quality?lat=&lon=&timezone=` | Air quality index |
 
-If the target already contains `AGENTS.md`, `docs/`, or `scripts/`, interactive
-installs ask whether to `1. Merge`, `2. Override`, or `3. Stop`. Non-interactive
-installs using `--yes` stop before writing unless `--merge` or `--override` is
-provided. Use `--dry-run` to preview changes. The installer itself and this
-repository's installer story are not copied into the target project.
+### Data Sources
+
+- Forecast: `api.open-meteo.com/v1/forecast`
+- Geocoding: `geocoding-api.open-meteo.com/v1/search`
+- Air Quality: `air-quality-api.open-meteo.com/v1/air-quality`
+- Reverse Geocode: `nominatim.openstreetmap.org/reverse`
+
+## Harness
+
+This project uses the [Harness v0](https://github.com/hoangnb24/harness-experimental)
+agent operating model. See `AGENTS.md` and `docs/HARNESS.md` for the
+human-agent collaboration contract.
+
+- `docs/product/` — living product contract
+- `docs/stories/` — story packets and backlog
+- `docs/TEST_MATRIX.md` — validation proof matrix
+- `docs/decisions/` — architecture decision records
+- `docs/ARCHITECTURE.md` — architecture and boundary rules

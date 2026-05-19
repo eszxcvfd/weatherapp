@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from "vitest"
-import { readCachedWeather, writeCachedWeather, isCacheStale, CACHE_WINDOW_MS } from "./weather-cache"
+import { readCachedWeather, writeCachedWeather } from "./weather-cache"
 import type { WeatherDashboardPayload } from "@/types/weather"
 
 const mockPayload: WeatherDashboardPayload = {
@@ -70,18 +70,4 @@ describe("writeCachedWeather", () => {
   })
 })
 
-describe("isCacheStale", () => {
-  it("returns false for recent timestamp", () => {
-    const recent = new Date(Date.now() - 60 * 1000).toISOString()
-    expect(isCacheStale(recent)).toBe(false)
-  })
 
-  it("returns true for expired timestamp", () => {
-    const old = new Date(Date.now() - CACHE_WINDOW_MS - 60 * 1000).toISOString()
-    expect(isCacheStale(old)).toBe(true)
-  })
-
-  it("returns true for invalid date", () => {
-    expect(isCacheStale("invalid-date")).toBe(true)
-  })
-})

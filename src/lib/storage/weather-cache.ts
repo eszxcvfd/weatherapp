@@ -1,7 +1,6 @@
 import type { WeatherDashboardPayload } from "@/types/weather"
 
 const CACHE_KEY = "weather.lastSuccessfulWeatherPayload"
-export const CACHE_WINDOW_MS = 15 * 60 * 1000
 
 function isBrowser(): boolean {
   return typeof window !== "undefined"
@@ -25,12 +24,6 @@ export function writeCachedWeather(payload: WeatherDashboardPayload): void {
   } catch {
     // storage unavailable — silently skip
   }
-}
-
-export function isCacheStale(cachedAt: string): boolean {
-  const cached = new Date(cachedAt).getTime()
-  if (Number.isNaN(cached)) return true
-  return Date.now() - cached > CACHE_WINDOW_MS
 }
 
 export function clearCachedWeather(): void {

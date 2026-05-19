@@ -2,7 +2,7 @@
 
 ## Status
 
-planned
+implemented
 
 ## Lane
 
@@ -101,4 +101,7 @@ Implement the `/api/weather` route handler that validates query params, calls th
 
 ## Evidence
 
-Add commands, reports, screenshots, or links after validation exists.
+- `npm run typecheck` passes: 0 errors
+- `npm test` passes: 162 tests across 10 files (US-005 contributes: 29 icons, 27 formatting, 5 CurrentWeatherHero, 5 LocationHeader)
+- Files created: `src/app/api/weather/route.ts`, `src/lib/weather/icons.ts`, `src/lib/weather/formatting.ts`, `src/components/weather/WeatherDashboard.tsx`, `src/components/weather/CurrentWeatherHero.tsx`
+- Files modified: `src/components/location/LocationHeader.tsx` (added `fetchedAt`, `isStale`, `locale` props), `src/components/layout/AppShell.tsx` (wired weather fetching + dashboard), `vitest.config.ts` (added .tsx support)

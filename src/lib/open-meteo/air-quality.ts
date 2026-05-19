@@ -39,7 +39,7 @@ export async function fetchAirQuality(
       longitude,
       current: AQI_PARAMS,
       timezone,
-      domains: "cams_europe,cams_global",
+        domains: "auto",
     },
   )
 }
